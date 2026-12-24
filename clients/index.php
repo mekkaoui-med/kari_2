@@ -1,5 +1,5 @@
 <?php 
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/../config/db.php';
 try{
     $stm = db()->prepare(
         'SELECT id, nom, prenom, telephone, email, ville, date_permis 
@@ -36,6 +36,7 @@ try{
                 <th>Email</th>
                 <th>City</th>
                 <th>Driving license date</th>
+
             </tr>
         </thead>
 
@@ -49,6 +50,14 @@ try{
                     <td><?= e($client['email']) ?></td>
                     <td><?= e($client['ville']) ?></td>
                     <td><?= e($client['date_permis'] ?? '') ?></td>
+                    <td>
+                        <a href="edit.php?id=<?= e($client['id']) ?>">Modifier</a>
+
+                        <form action="delete.php" method="POST" style="display:inline" onsubmit="return confirm('Supprimer ce client ?')">
+                        <input type="hidden" name="id" value="<?= e($client['id']) ?>">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                    </td>
                 </tr>
             <?php endforeach ; ?>
 
