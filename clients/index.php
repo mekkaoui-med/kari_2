@@ -58,8 +58,7 @@ try{
                         <a href="delete.php?id=<?= e($client['id']) ?>">Delete</a>
 
                     </td>
-                    <td>
-                    </td>
+                    
                     
                 </tr>
             <?php endforeach ; ?>
