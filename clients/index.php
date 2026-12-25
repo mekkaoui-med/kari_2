@@ -27,6 +27,7 @@ try{
 
     <h1>Clients</h1>
     <div class="table-wrap">
+        <a href="create.php" class="btn">+ Add Client</a>
     <table >
         <thead>
             <tr>
