@@ -21,12 +21,13 @@ try{
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kraya - Clients</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
     <h1>Clients</h1>
-
-    <table border="1">
+    <div class="table-wrap">
+    <table >
         <thead>
             <tr>
                 <th>ID</th>
@@ -36,6 +37,7 @@ try{
                 <th>Email</th>
                 <th>City</th>
                 <th>Driving license date</th>
+                <th>Actions</th>
 
             </tr>
         </thead>
@@ -51,18 +53,19 @@ try{
                     <td><?= e($client['ville']) ?></td>
                     <td><?= e($client['date_permis'] ?? '') ?></td>
                     <td>
-                        <a href="edit.php?id=<?= e($client['id']) ?>">Modifier</a>
+                        <a href="edit.php?id=<?= e($client['id']) ?>">Edit</a>
+                        <a href="delete.php?id=<?= e($client['id']) ?>">Delete</a>
 
-                        <form action="delete.php" method="POST" style="display:inline" onsubmit="return confirm('Supprimer ce client ?')">
-                        <input type="hidden" name="id" value="<?= e($client['id']) ?>">
-                        <button type="submit">Supprimer</button>
-                    </form>
                     </td>
+                    <td>
+                    </td>
+                    
                 </tr>
             <?php endforeach ; ?>
 
         </tbody>
     </table>
+    </div>
 
 </body>
 </html>
