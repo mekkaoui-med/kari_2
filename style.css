@@ -1,12 +1,15 @@
+/* ========== 1. Colors ========== */
 :root {
-    --bg: #14213d;
-    --row: #1e2f52;
-    --row-hover: #2a4070;
-    --text: #eef2f8;
-    --muted: #9fb0cc;
-    --accent: #fca311;
+    --background: #f8f1e7;
+    --surface: #fffdf9;
+    --text: #3b2f2a;
+    --primary: #b5522f;
+    --border: #e6d8c6;
+    --hover: #fbe9d7;
+    --danger: #a4161a;
 }
 
+/* ========== 2. Page ========== */
 * {
     box-sizing: border-box;
 }
@@ -14,67 +17,206 @@
 body {
     margin: 0;
     padding: 2rem;
-    font-family: Verdana, "DejaVu Sans", sans-serif;
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
+    font-family: Georgia, "DejaVu Serif", serif;
 }
 
 h1 {
-    margin: 0 0 1rem;
-    color: var(--accent);
+    margin-top: 0;
+    color: var(--primary);
 }
 
+/* ========== 3. Table ========== */
 .table-wrap {
     overflow-x: auto;
 }
 
 table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 0.5rem;
-    font-size: 0.9rem;
+    border-collapse: collapse;
+    background: var(--surface);
 }
 
 th,
 td {
     padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
     text-align: left;
     white-space: nowrap;
 }
 
 th {
-    color: var(--muted);
-    font-weight: normal;
-    border-bottom: 2px solid var(--accent);
+    background: var(--primary);
+    color: white;
 }
 
-td {
-    background: var(--row);
+tbody tr:hover {
+    background: var(--hover);
 }
 
-td:first-child {
-    border-radius: 10px 0 0 10px;
-}
-
-td:last-child {
-    border-radius: 0 10px 10px 0;
-}
-
-tbody tr:hover td {
-    background: var(--row-hover);
-}
-
+/* ========== 4. Edit and Delete links ========== */
 td a {
+    margin-right: 0.75rem;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+td a[href^="delete"] {
+    color: var(--danger);
+}
+
+/* ========== 5. "Add Client" button ========== */
+.btn {
     display: inline-block;
-    padding: 0.3rem 1rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    color: var(--accent);
+    margin-bottom: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    background: var(--primary);
+    color: white;
     text-decoration: none;
 }
 
-td a:hover,
-td a:focus-visible {
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* ========== 6. Form ========== */
+form {
+    max-width: 32rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+form div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+/* ========== 7. Submit button ========== */
+form button[type="submit"] {
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+/* ========== 8. Error messages ========== */
+.errors {
+    max-width: 32rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-left: 5px solid var(--danger);
+    background: #fdecec;
+    color: var(--danger);
+}
+
+.errors h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+/* ========== Edit form ========== */
+body:has(form) h1,
+form,
+.errors {
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+form {
+    padding: 1.5rem;
+    background: var(--row);
+    border-radius: 10px;
+}
+
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+}
+
+input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--row-hover);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    color-scheme: dark;
+}
+
+input:focus {
+    outline: 2px solid var(--accent);
+}
+
+form button,
+form a {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form button {
     background: var(--accent);
     color: var(--bg);
+}
+
+form a {
+    color: var(--accent);
+}
+
+.errors {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-left: 5px solid #ff6b6b;
+    background: #3a1f2b;
+    color: #ffd6d6;
 }
