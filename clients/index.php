@@ -26,8 +26,9 @@ try{
 <body>
 
     <h1>Clients</h1>
+    <a href="create.php" class="btn">+ Add Client</a>
+    <a href="../vehicules/index.php" class="btn">+ Add vihicule</a>
     <div class="table-wrap">
-        <a href="create.php" class="btn">+ Add Client</a>
     <table >
         <thead>
             <tr>
