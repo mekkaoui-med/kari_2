@@ -122,3 +122,123 @@ Les montants sont enregistrés en centimes afin d'éviter les problèmes de pré
 ## 5. Technologies utilisées
 
 - PHP procédural
+- PDO
+- PostgreSQL
+- SQL
+- HTML5
+- CSS3
+- Git et GitHub
+- XAMPP
+- Ubuntu Linux
+
+**Note technique :** le cahier des charges initial demande MySQL avec PDO. Cette implémentation utilise PostgreSQL avec PDO (`pdo_pgsql`). Il s'agit d'un choix technique différent du brief initial.
+
+## 6. Structure du projet
+
+```text
+kari_2/
+│
+├── config/
+│   └── db.php
+│
+├── clients/
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── delete.php
+│
+├── vehicules/
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── delete.php
+│
+├── reservations/
+│   ├── index.php
+│   ├── create.php
+│   └── edit.php
+│
+├── paiements/
+│
+├── entretiens/
+│
+├── index.php
+├── style.css
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 7. Installation et configuration
+
+### Prérequis
+
+- PHP avec l'extension PDO PostgreSQL (`pdo_pgsql`).
+- PostgreSQL.
+- XAMPP avec Apache.
+- Git.
+
+### Configuration
+
+1. Cloner le dépôt :
+
+```bash
+git clone <repository-url>
+```
+
+2. Accéder au projet :
+
+```bash
+cd kari_2
+```
+
+3. Copier le fichier de configuration :
+
+```bash
+cp .env.example .env
+```
+
+4. Configurer les informations de connexion à la base de données dans `.env`.
+
+5. Créer la base de données PostgreSQL `kraya` et importer le schéma SQL.
+
+6. Configurer Apache pour accéder au dossier du projet.
+
+7. Démarrer Apache et PostgreSQL.
+
+8. Accéder à l'application :
+
+```text
+http://localhost/kari_2/
+```
+
+## 8. Sécurité
+
+Les mesures suivantes sont appliquées dans l'application :
+
+- PDO et requêtes préparées pour les opérations SQL.
+- Validation des identifiants et des données reçues.
+- Échappement des sorties HTML avec `e()`.
+- Gestion des exceptions.
+- Messages génériques pour les erreurs internes.
+- Protection des informations de configuration avec `.gitignore`.
+
+Les données personnelles réelles ne doivent pas être utilisées dans ce projet.
+
+## 9. État d'avancement
+
+| User Story | Description | État |
+|---|---|---|
+| US-01 | Connexion PDO et structure | Terminée |
+| US-02 | CRUD clients et véhicules | Terminée |
+| US-03 | Gestion des réservations | Terminée |
+| US-04 | Paiements et entretiens | À réaliser |
+| US-05 | Sécurité et tests | À finaliser |
+
+## 10. Auteur
+
+**Mohamed Mekkaoui**
+
+Projet pédagogique — Développement Web
+
